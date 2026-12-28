@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Counter</title>
+<meta name="claude:search" content="A minimal token counter: one big text box, and live token counts for GPT, Claude, Gemini, Ayb, DeepSeek and Qwen above it. The text is coloured token by token in place, like a tokenizer playground. Clean white page with one colour per model. Also called a tokenizer or LLM token calculator.">
+<meta name="description" content="Paste text and see its token count in GPT, Claude, Gemini, Ayb, DeepSeek and Qwen at once. Free, runs in your browser.">
+<link rel="canonical" href="https://metricailab.com/tools/token-counter/">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1><img src="logo.svg" alt="" width="22" height="22"> Token Counter</h1>
+    <p>Every major model, counted as you type. Your text never leaves this page.</p>
+  </header>
+
+  <main>
+    <div class="models" id="models" role="group" aria-label="Token counts by model"></div>
+
+    <div class="box" id="box">
+      <div class="mirror" id="mirror" aria-hidden="true"></div>
+      <label class="sr" for="src">Your text</label>
+      <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste or type anything"></textarea>
+    </div>
+
+    <div class="under">
+      <span id="stats">0 characters</span>
+      <label class="switch"><input type="checkbox" id="show" checked> <span>Show tokens</span></label>
+    </div>
+  </main>
+
+  <footer>
+    <form id="lead" class="lead" novalidate>
+      <label for="lemail">Want a smaller token bill? Metric AI Lab can help.</label>
+      <span class="lrow">
+        <input id="lemail" type="email" autocomplete="email" placeholder="Your work email" required>
+        <button type="submit">Get in touch</button>
+      </span>
+      <span class="msg" id="leadmsg" role="status"></span>
+    </form>
+    <p class="links"><a href="https://metricailab.com">By Metric AI Lab</a><span id="tools" hidden></span></p>
+  </footer>
+</div>
+
+<script type="module" src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
