@@ -12,7 +12,7 @@ const CONFIG = {
 // tok: tokenizer to run. acc: exact | close | est. Order: newest releases first.
 const MODELS = [
   { id: 'claude', name: 'Claude', c: '#e8590c', tok: 'o200k', acc: 'est',
-    tip: 'Estimate. Claude’s tokenizer isn’t public, so we scale GPT’s count by measured ratios: about 1.4× for English, 1.6× for code. Usually within ±12%. Covers Claude Opus 4.7 and later, including Opus 5.6 and Sonnet 5.6.' },
+    tip: 'Estimate. Claude’s tokenizer isn’t public, so we scale GPT’s count by ratios measured with Anthropic’s own counter: about 1.5× for English and code, 2× for Armenian and German. Usually within ±10 to 15%. Covers Claude Opus 4.7 and later, including Opus 5.6 and Sonnet 5.6.' },
   { id: 'gpt', name: 'GPT', c: '#0a5cff', tok: 'o200k', acc: 'exact' },
   { id: 'gemini', name: 'Gemini', c: '#f2a100', tok: 'gemma3', acc: 'close',
     tip: 'Very close. Uses the Gemma 3 tokenizer, which Google’s own offline counter uses for Gemini 2.0 and later. Newest models may differ slightly.' },
