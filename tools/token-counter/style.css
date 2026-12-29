@@ -27,9 +27,11 @@ header p{margin:6px 0 0;color:var(--soft)}
 /* counts */
 .models{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:clamp(24px,4vw,40px) 0 14px}
 .m{position:relative;text-align:left;border:0;background:none;border-radius:14px;padding:16px 12px 12px;cursor:pointer;transition:background .2s}
-.m::before{content:"";position:absolute;left:12px;right:12px;top:0;height:4px;border-radius:4px;background:var(--c);opacity:.35;transition:opacity .2s}
+.m::before{content:"";position:absolute;left:12px;right:12px;top:0;height:4px;border-radius:4px;background:var(--c);opacity:.35;transition:opacity .2s,height .2s}
 .m:hover::before,.m[aria-pressed=true]::before{opacity:1}
-.m[aria-pressed=true]{background:color-mix(in srgb,var(--c) 9%,transparent)}
+.m[aria-pressed=true]{background:color-mix(in srgb,var(--c) 13%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 45%,transparent)}
+.m[aria-pressed=true]::before{height:5px}
+.m[aria-pressed=true] .name{color:color-mix(in srgb,var(--c) 70%,var(--ink))}
 .name{display:flex;align-items:center;gap:6px;font-weight:600;font-size:15px}
 .num{display:block;font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1.05;letter-spacing:-.025em;font-variant-numeric:tabular-nums;margin-top:6px}
 .num.wait{color:var(--line)}
@@ -51,9 +53,6 @@ header p{margin:6px 0 0;color:var(--soft)}
 .mirror .c0{background:var(--t1)}.mirror .c1{background:var(--t2)}.mirror .c2{background:var(--t3)}.mirror .c3{background:var(--t4)}.mirror .c4{background:var(--t5)}
 #src{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;color:transparent;caret-color:var(--ink);resize:none;overflow:hidden;outline:none}
 #src::placeholder{color:var(--soft)}
-.sample{position:absolute;left:clamp(18px,3vw,30px);top:calc(clamp(18px,3vw,30px) + 2.4em);z-index:2;border:0;background:none;padding:6px 0;min-height:44px;font:500 16px Figtree,sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.sample:hover{color:color-mix(in srgb,var(--ink) 70%,transparent)}
-.box.filled .sample{display:none}
 #src::selection{background:color-mix(in srgb,var(--ink) 22%,transparent);color:transparent}
 
 .under{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;margin-top:12px;color:var(--soft);font-size:14px}
