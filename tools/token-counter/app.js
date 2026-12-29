@@ -22,13 +22,7 @@ const MODELS = [
 ];
 const LOAD = ['ayb', 'deepseek_v4', 'qwen3', 'gemma3'];
 const LIMIT = 4000;
-const SAMPLE = `You are a support assistant for an online store. Answer in the customer's language, keep replies under 80 words, and never promise refunds before checking the order.
-
-Customer: Hi, my order #10293 arrived without the charger. Can you send it separately?
-
-Բարև, պատվերս եկավ առանց լիցքավորիչի։ Կարո՞ղ եք այն առանձին ուղարկել։
-
-{"order_id": "A-10293", "items": [{"sku": "KB-204", "qty": 1}], "status": "delivered"}`; // tokens coloured; the rest shows as plain text
+ // tokens coloured; the rest shows as plain text
 
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>]/g, c => c === '&' ? '&amp;' : c === '<' ? '&lt;' : '&gt;');
@@ -105,7 +99,7 @@ function paint() {
 }
 
 // ---------- the coloured copy under the textarea ----------
-function plain() { mirror.innerHTML = esc(src.value) + ' '; lastPieces = null; $('box').classList.toggle('filled', !!src.value); }
+function plain() { mirror.innerHTML = esc(src.value) + ' '; lastPieces = null; }
 function colour() {
   const t = src.value, m = cur();
   if (!$('show').checked || !t || !E || !E.ready(m.tok)) { plain(); return; }
@@ -123,7 +117,6 @@ src.addEventListener('input', () => {
   timer = setTimeout(update, src.value.length > 30000 ? 280 : 70);
 });
 $('show').addEventListener('change', colour);
-$('sample').addEventListener('click', () => { src.value = SAMPLE; src.dispatchEvent(new Event('input', { bubbles: true })); src.focus(); });
 
 // ---------- loading: engine first (GPT and Claude), then the other tokenizers one by one ----------
 plain(); paint();
