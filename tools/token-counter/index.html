@@ -3,15 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Counter</title>
+<title>Token Counter for Claude, GPT, Gemini and more | Metric AI Lab</title>
 <meta name="claude:search" content="A minimal token counter: one big text box, and live token counts for GPT, Claude, Gemini, Ayb, DeepSeek and Qwen above it. The text is coloured token by token in place, like a tokenizer playground. Clean white page with one colour per model. Also called a tokenizer or LLM token calculator.">
-<meta name="description" content="Paste text and see its token count in GPT, Claude, Gemini, Ayb, DeepSeek and Qwen at once. Free, runs in your browser.">
+<meta name="description" content="Token Counter: compare token counts across GPT, Claude, Gemini, and more. Your text stays in your browser.">
+<meta property="og:title" content="Token Counter for Claude, GPT, Gemini and more">
+<meta property="og:description" content="Compare token counts across GPT, Claude, Gemini, and more. Your text stays in your browser.">
+<meta property="og:url" content="https://metricailab.com/tools/token-counter/">
+<meta property="og:type" content="website">
 <link rel="canonical" href="https://metricailab.com/tools/token-counter/">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Token Counter","url":"https://metricailab.com/tools/token-counter/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free token counter: paste text and see token counts for Claude, GPT, Gemini, Ayb, DeepSeek and Qwen side by side, with tokens highlighted. Runs in the browser, no sign-up or API key.","publisher":{"@type":"Organization","name":"Metric AI Lab","url":"https://metricailab.com"}}
+</script>
 </head>
 <body>
 <div class="page">
@@ -27,6 +34,7 @@
       <div class="mirror" id="mirror" aria-hidden="true"></div>
       <label class="sr" for="src">Your text</label>
       <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste or type anything"></textarea>
+      <button type="button" class="sample" id="sample">Try a sample prompt</button>
     </div>
 
     <div class="under">
@@ -37,15 +45,41 @@
 
   <footer>
     <form id="lead" class="lead" novalidate>
-      <label for="lemail">Want a smaller token bill? Metric AI Lab can help.</label>
+      <h2>Request a cost review</h2>
+      <p class="sub">Send us your use case and we’ll reply within two working days with where you can cut token costs.</p>
+      <label class="sr" for="luse">Your use case</label>
+      <textarea id="luse" rows="2" placeholder="What are you building, and roughly how many calls a month?"></textarea>
       <span class="lrow">
+        <label class="sr" for="lemail">Work email</label>
         <input id="lemail" type="email" autocomplete="email" placeholder="Your work email" required>
-        <button type="submit">Get in touch</button>
+        <button type="submit">Request a cost review</button>
       </span>
       <span class="msg" id="leadmsg" role="status"></span>
     </form>
     <p class="links"><a href="https://metricailab.com">By Metric AI Lab</a><span id="tools" hidden></span></p>
   </footer>
+
+  <section class="sr" aria-labelledby="about-h">
+    <h2 id="about-h">About Token Counter</h2>
+    <p>Token Counter is a free online tool by Metric AI Lab that counts tokens for the same text across Claude, GPT (OpenAI, ChatGPT), Gemini, Ayb, DeepSeek and Qwen side by side, and highlights how each model splits the text into tokens. It runs entirely in your browser: no sign-up, no API key, and your text is never sent anywhere.</p>
+    <h3>Which models it counts</h3>
+    <ul>
+      <li>GPT: exact, using OpenAI's o200k tokenizer (GPT-5 and GPT-6 families, GPT-4o, GPT-4.1, o-series, gpt-oss).</li>
+      <li>Claude: an estimate for Claude Opus 4.7 and later, including Opus 5.6 and Sonnet 5.6, because Anthropic does not publish its tokenizer.</li>
+      <li>Gemini: very close, using the Gemma 3 tokenizer that Google's offline counter uses for Gemini 2.0 and later.</li>
+      <li>Ayb: exact, using the tokenizer of Ayb 0.5, Metric AI Lab's open Armenian and English model.</li>
+      <li>DeepSeek and Qwen: exact, using the DeepSeek V4 and Qwen3 tokenizers.</li>
+    </ul>
+    <h3>Common questions</h3>
+    <h4>How many tokens is my text in Claude compared with GPT?</h4>
+    <p>Paste the text and both counts appear at once. Newer Claude models usually need more tokens than GPT for the same English text or code.</p>
+    <h4>Why do token counts differ between models?</h4>
+    <p>Each model family has its own tokenizer and vocabulary, so the same text splits into different pieces. Counts can differ a lot for code and for languages other than English.</p>
+    <h4>Why does Armenian, Chinese or other non-English text use more tokens?</h4>
+    <p>Tokenizers trained mostly on English break other scripts into smaller pieces. Models with language-specific vocabularies, such as Ayb for Armenian, need far fewer tokens for the same text.</p>
+    <h4>Is my text uploaded or stored?</h4>
+    <p>No. All tokenizers run on the page in your browser.</p>
+  </section>
 </div>
 
 <script type="module" src="app.js"></script>

@@ -12,7 +12,7 @@ const CONFIG = {
 // tok: tokenizer to run. acc: exact | close | est. Order: newest releases first.
 const MODELS = [
   { id: 'claude', name: 'Claude', c: '#e8590c', tok: 'o200k', acc: 'est',
-    tip: 'Estimate. Claude’s tokenizer isn’t public, so we scale GPT’s count by measured ratios: about 1.4× for English, 1.6× for code. Usually within ±12%. Covers Claude Opus 4.7 and later, including Opus 5.6 and Sonnet 5.6.' },
+    tip: 'Estimate. Claude’s tokenizer isn’t public, so we scale GPT’s count by ratios measured with Anthropic’s own counter: about 1.5× for English and code, 2× for Armenian and German. Usually within ±10 to 15%. Covers Claude Opus 4.7 and later, including Opus 5.6 and Sonnet 5.6.' },
   { id: 'gpt', name: 'GPT', c: '#0a5cff', tok: 'o200k', acc: 'exact' },
   { id: 'gemini', name: 'Gemini', c: '#f2a100', tok: 'gemma3', acc: 'close',
     tip: 'Very close. Uses the Gemma 3 tokenizer, which Google’s own offline counter uses for Gemini 2.0 and later. Newest models may differ slightly.' },
@@ -21,7 +21,14 @@ const MODELS = [
   { id: 'qwen', name: 'Qwen', c: '#7b3fe4', tok: 'qwen3', acc: 'exact' }
 ];
 const LOAD = ['ayb', 'deepseek_v4', 'qwen3', 'gemma3'];
-const LIMIT = 4000; // tokens coloured; the rest shows as plain text
+const LIMIT = 4000;
+const SAMPLE = `You are a support assistant for an online store. Answer in the customer's language, keep replies under 80 words, and never promise refunds before checking the order.
+
+Customer: Hi, my order #10293 arrived without the charger. Can you send it separately?
+
+Բարև, պատվերս եկավ առանց լիցքավորիչի։ Կարո՞ղ եք այն առանձին ուղարկել։
+
+{"order_id": "A-10293", "items": [{"sku": "KB-204", "qty": 1}], "status": "delivered"}`; // tokens coloured; the rest shows as plain text
 
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>]/g, c => c === '&' ? '&amp;' : c === '<' ? '&lt;' : '&gt;');
@@ -98,7 +105,7 @@ function paint() {
 }
 
 // ---------- the coloured copy under the textarea ----------
-function plain() { mirror.innerHTML = esc(src.value) + ' '; lastPieces = null; }
+function plain() { mirror.innerHTML = esc(src.value) + ' '; lastPieces = null; $('box').classList.toggle('filled', !!src.value); }
 function colour() {
   const t = src.value, m = cur();
   if (!$('show').checked || !t || !E || !E.ready(m.tok)) { plain(); return; }
@@ -116,6 +123,7 @@ src.addEventListener('input', () => {
   timer = setTimeout(update, src.value.length > 30000 ? 280 : 70);
 });
 $('show').addEventListener('change', colour);
+$('sample').addEventListener('click', () => { src.value = SAMPLE; src.dispatchEvent(new Event('input', { bubbles: true })); src.focus(); });
 
 // ---------- loading: engine first (GPT and Claude), then the other tokenizers one by one ----------
 plain(); paint();
@@ -138,14 +146,14 @@ import('./engine.js').then(async mod => {
 // ---------- lead form ----------
 $('lead').addEventListener('submit', async e => {
   e.preventDefault();
-  const email = $('lemail').value.trim(), msg = $('leadmsg');
+  const email = $('lemail').value.trim(), use = $('luse').value.trim(), msg = $('leadmsg');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Please enter a valid email.'; return; }
   msg.textContent = 'Sending…';
   try {
-    const r = await fetch(CONFIG.formEndpoint, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify({ email, source: 'Token Counter', _subject: 'Token Counter lead' }) });
+    const r = await fetch(CONFIG.formEndpoint, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify({ email, message: use, source: 'Token Counter', _subject: 'Token Counter: cost review request' }) });
     if (!r.ok) throw new Error(r.status);
-    msg.textContent = 'Thanks, we’ll be in touch within a working day.';
-    $('lemail').value = '';
+    msg.textContent = 'Thanks. We’ll reply within two working days.';
+    $('lemail').value = ''; $('luse').value = '';
   } catch {
     msg.textContent = 'This preview can’t send forms. On the live site this reaches Metric AI Lab directly.';
   }
