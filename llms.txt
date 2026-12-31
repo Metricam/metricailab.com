@@ -20,6 +20,7 @@ Key facts:
 ## Blog
 
 - [Blog](https://metricailab.com/blog/): Model releases, research, benchmarks and articles.
+- [OhanASR v1](https://metricailab.com/blog/ohanasr-v1): Armenian speech recognition, #1 on ArmBench-ASR (12.66% WER, ahead of Gemini 2.5 Pro); 776M parameters, 4-bit, 457 MB, offline and streaming, MLX version for Apple silicon; 20x smaller and up to 45x faster than v0.1 with 37% fewer normalized word errors. OhanASR v1 mini: 70.7M parameters, 43 MB, built on Telegram TinyASR, runs on CPU (Dec 2026).
 - [Open speech and language models for Armenian](https://metricailab.com/blog/open-armenian-speech-and-language-models): Announcement of OhanASR, OhanTTS and Ayb (Nov 2026).
 - [OhanASR v0.1](https://metricailab.com/blog/ohanasr): State-of-the-art open Armenian speech recognition (batch + streaming); #1 by CER on ArmBench-ASR among open and closed models.
 - [OhanTTS v0.1](https://metricailab.com/blog/ohantts): Streaming Armenian-focused text-to-speech with voice cloning (8 languages, ~330 ms to first audio).

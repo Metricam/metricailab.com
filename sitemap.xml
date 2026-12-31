@@ -22,8 +22,13 @@
   </url>
   <url>
     <loc>https://metricailab.com/blog/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://metricailab.com/blog/ohanasr-v1</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://metricailab.com/blog/open-armenian-speech-and-language-models</loc>

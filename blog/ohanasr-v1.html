@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OhanASR v1: Smaller, Faster, Better — Armenian Speech Recognition • Metric AI Lab</title>
+    <meta name="description" content="OhanASR v1 is #1 on ArmBench-ASR with 12.66% WER, ahead of Gemini 2.5 Pro. 20× smaller and up to 45× faster than v0.1, with 37% fewer normalized word errors. Plus OhanASR v1 mini, a 43 MB model for ordinary CPUs.">
+    <link rel="canonical" href="https://metricailab.com/blog/ohanasr-v1">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="OhanASR v1: Smaller, Faster, Better">
+    <meta property="og:description" content="#1 on ArmBench-ASR. 20× smaller and up to 45× faster than v0.1, with 37% fewer normalized word errors. Plus OhanASR v1 mini for CPUs.">
+    <meta property="og:url" content="https://metricailab.com/blog/ohanasr-v1">
+    <meta property="og:image" content="https://metricailab.com/assets/blog/ohanasr-v1.webp">
+    <meta property="article:published_time" content="2026-12-31">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://metricailab.com/assets/blog/ohanasr-v1.webp">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"OhanASR v1: Smaller, Faster, Better","datePublished":"2026-12-31","image":"https://metricailab.com/assets/blog/ohanasr-v1.webp","url":"https://metricailab.com/blog/ohanasr-v1","author":{"@type":"Organization","name":"Metric AI Lab","url":"https://metricailab.com"},"publisher":{"@type":"Organization","name":"Metric AI Lab","logo":{"@type":"ImageObject","url":"https://metricailab.com/favicon.png"}},"keywords":["OhanASR","OhanASR v1","OhanASR v1 mini","Armenian speech recognition","Armenian ASR","streaming ASR","on-device ASR","ArmBench-ASR"]}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="/logo.svg">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="stylesheet" href="/assets/blog/blog.css">
+</head>
+<body>
+
+<nav class="nav">
+    <div class="nav-inner">
+        <a href="/" class="nav-logo"><img src="/logo.svg" alt="" width="36" height="36" class="logo-icon"><span class="logo-text">Metric AI Lab</span></a>
+        <div class="nav-links">
+            <a href="/applied-ai">Applied AI</a>
+            <a href="/research">Research</a>
+            <a href="/portfolio">Portfolio</a>
+            <a href="/blog/" class="active">Blog</a>
+        </div>
+        <a href="/#contact" class="nav-cta">Get In Touch</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+    </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+    <a href="/applied-ai">Applied AI</a>
+    <a href="/research">Research</a>
+    <a href="/portfolio">Portfolio</a>
+    <a href="/blog/">Blog</a>
+    <a href="/#contact" class="mobile-cta">Get In Touch</a>
+</div>
+
+<header class="post-hero grid-bg">
+    <div class="container">
+        <div class="post-meta fu"><time datetime="2026-12-31">December 31, 2026</time><span class="tag tag-model">Model</span></div>
+        <h1 class="fu2">OhanASR v1: Smaller, Faster, Better</h1>
+        <p class="dek fu3">Our next-generation Armenian speech recognition models: state-of-the-art accuracy, dramatically smaller models, and much faster inference.</p>
+        <div class="release-links fu4">
+            <a href="https://huggingface.co/Metric-AI/OhanASR-v1" target="_blank" rel="noopener" class="btn btn-primary"><i class="fa-solid fa-download"></i> OhanASR v1 on Hugging Face</a>
+            <a href="https://huggingface.co/spaces/Metric-AI/ArmBench-ASR" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-solid fa-ranking-star"></i> ArmBench-ASR leaderboard</a>
+        </div>
+        <div class="hero-stats fu4">
+            <div class="hero-stat"><b>#1</b><span>on ArmBench-ASR</span></div>
+            <div class="hero-stat"><b>20×</b><span>Smaller than v0.1</span></div>
+            <div class="hero-stat"><b>45×</b><span>Faster than v0.1</span></div>
+            <div class="hero-stat"><b>37%</b><span>Fewer word errors</span></div>
+        </div>
+    </div>
+    <div class="hero-banner fu4"><img src="/assets/blog/ohanasr-v1.webp" alt="OhanASR v1 — Open Armenian Speech Recognition: 20× smaller, 45× faster, 37% fewer word errors; non-streaming and streaming" width="1672" height="941"></div>
+</header>
+
+<main class="post-wrap">
+    <div class="post-layout with-toc">
+        <aside class="toc" aria-label="On this page">
+            <div class="label">On this page</div>
+            <ol>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#models">Meet the models</a>
+                    <ol>
+                        <li><a href="#ohanasr-v1">OhanASR v1</a></li>
+                        <li><a href="#ohanasr-v1-mini">OhanASR v1 mini</a></li>
+                    </ol>
+                </li>
+                <li><a href="#results">Benchmark results</a>
+                    <ol>
+                        <li><a href="#results-overall">v0.1 vs v1</a></li>
+                        <li><a href="#results-domain">By dataset</a></li>
+                    </ol>
+                </li>
+                <li><a href="#demo">Try it in your browser</a></li>
+                <li><a href="#v01-open">OhanASR v0.1 is now open</a></li>
+                <li><a href="#availability">Get the models</a></li>
+            </ol>
+        </aside>
+
+        <article class="prose">
+            <h2 id="overview" style="margin-top:0">Overview</h2>
+            <p class="lede">Today we're introducing <strong>OhanASR v1</strong> and <strong>OhanASR v1 mini</strong>, the next generation of our open Armenian speech recognition models. OhanASR v1 is now <strong>#1 on <a href="https://huggingface.co/spaces/Metric-AI/ArmBench-ASR" target="_blank" rel="noopener">ArmBench-ASR</a></strong> with a 12.66% word error rate, ahead of every open and closed system on the leaderboard, including Gemini 2.5 Pro (13.80%).</p>
+            <p>Six weeks ago we released <a href="/blog/ohanasr">OhanASR v0.1</a>, a 2.3-billion-parameter model. v1 does better with a fraction of the size: <strong>20× smaller, up to 45× faster and 37% fewer normalized word errors</strong>. It also handles English and Russian words inside Armenian speech, one of the main limitations we listed for v0.1.</p>
+
+            <h2 id="models">Meet the models</h2>
+
+            <h3 id="ohanasr-v1">OhanASR v1</h3>
+            <p>Our flagship Armenian ASR model: 776M parameters, fine-tuned from <a href="https://huggingface.co/ai-sage/GigaAM-Multilingual-v2" target="_blank" rel="noopener">GigaAM-Multilingual-v2</a>. One model covers both <strong>recorded audio</strong> and <strong>live streaming</strong>, with a lookahead of 160, 320 or 640 ms, and it writes punctuated, cased Armenian text. It ships with 4-bit weights in a single 457 MB package, and as <a href="https://huggingface.co/Metric-AI/OhanASR-v1-MLX" target="_blank" rel="noopener">OhanASR v1 MLX</a> for efficient inference on Apple silicon Macs (M1 or newer).</p>
+            <div class="callout red"><b>20× smaller, up to 45× faster, and 37% fewer normalized word errors than v0.1.</b></div>
+            <ul class="link-list">
+                <li><a href="https://huggingface.co/Metric-AI/OhanASR-v1" target="_blank" rel="noopener"><span class="ll-icon"><i class="fa-solid fa-cube"></i></span><span class="ll-text"><b>OhanASR v1</b><small>776M parameters · 4-bit · 457 MB · offline and streaming</small></span><i class="fa-solid fa-arrow-right"></i></a></li>
+                <li><a href="https://huggingface.co/Metric-AI/OhanASR-v1-MLX" target="_blank" rel="noopener"><span class="ll-icon"><i class="fa-brands fa-apple"></i></span><span class="ll-text"><b>OhanASR v1 MLX</b><small>The same model for Apple silicon, built on MLX</small></span><i class="fa-solid fa-arrow-right"></i></a></li>
+            </ul>
+
+            <h3 id="ohanasr-v1-mini">OhanASR v1 mini</h3>
+            <p>Our lightweight alternative, built on Telegram's recently released <a href="https://huggingface.co/TelegramMessenger/TinyASR" target="_blank" rel="noopener">TinyASR</a> and further adapted for Armenian. We extended its vocabulary with English and Russian tokens (from 2,080 to 4,128) to better handle code-switching, a common characteristic of everyday Armenian conversation.</p>
+            <p>It is a single 43 MB file with 4-bit weights and 70.7M parameters, and needs about 100 MB of memory. It runs in the open-source <a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">TinyASR library</a> on an ordinary CPU, at 25× real time on 4 cores of an Intel Xeon Platinum 8570 (17× on a single core).</p>
+            <div class="callout red"><b>Over 200× smaller than v0.1, with comparable recognition accuracy (16.69% vs 16.12% WER), on an ordinary CPU.</b></div>
+            <ul class="link-list">
+                <li><a href="https://huggingface.co/Metric-AI/OhanASR-v1-mini" target="_blank" rel="noopener"><span class="ll-icon"><i class="fa-solid fa-microchip"></i></span><span class="ll-text"><b>OhanASR v1 mini</b><small>70.7M parameters · 4-bit · 43 MB · runs on CPU</small></span><i class="fa-solid fa-arrow-right"></i></a></li>
+            </ul>
+
+            <h2 id="results">Benchmark results</h2>
+            <p>We evaluate on <a href="https://huggingface.co/spaces/Metric-AI/ArmBench-ASR" target="_blank" rel="noopener">ArmBench-ASR</a>, our open benchmark for Armenian speech recognition: 10,113 clips and 20.7 hours of audio across Common Voice 26, FLEURS, recited poetry, film dialogue and broadcast news. OhanASR v1 takes first place overall, and its streaming mode places fourth (14.58%), still ahead of OhanASR v0.1 transcribing offline. With 71M parameters, OhanASR v1 mini places eighth, ahead of Gemini 2.5 Flash and ElevenLabs Scribe v2.</p>
+
+            <h3 id="results-overall">v0.1 vs v1</h3>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>Metric</th><th>OhanASR v0.1</th><th>OhanASR v1</th><th>OhanASR v1 mini</th></tr></thead>
+                    <tbody>
+                        <tr><td>ArmBench-ASR rank</td><td>#5</td><td class="best">#1</td><td>#8</td></tr>
+                        <tr><td>Parameters</td><td>2,280M</td><td><b>776M</b> (2.9× fewer)</td><td><b>70.7M</b> (32× fewer)</td></tr>
+                        <tr><td>File size</td><td>9,119 MB</td><td><b>457 MB</b> (20× smaller)</td><td><b>43 MB</b> (over 200× smaller)</td></tr>
+                        <tr class="hl"><td>WER</td><td>16.12%</td><td class="best">12.66%</td><td>16.69%</td></tr>
+                        <tr class="hl"><td>Normalized WER</td><td>6.96%</td><td class="best">4.40%</td><td>7.67%</td></tr>
+                        <tr><td>Streaming WER</td><td>19.07%<sup>*</sup></td><td class="best">14.58%</td><td>19.51%</td></tr>
+                        <tr><td>Speed, one clip</td><td>4.4× RT (GPU)</td><td><b>197× RT</b> (GPU)</td><td><b>25× RT</b> (4 CPU cores)</td></tr>
+                        <tr><td>Speed, 16 clips</td><td>20× RT (GPU)</td><td><b>501× RT</b> (GPU)</td><td>Not measured</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="figcaption">Combined ArmBench-ASR scores; lower is better. "Normalized" ignores case and punctuation. Streaming uses 640 ms of lookahead (OhanASR v1) or 640 ms chunks (v1 mini). <sup>*</sup>v0.1 streams through a separate model, <a href="https://huggingface.co/Metric-AI/OhanASR-Streaming-v0.1" target="_blank" rel="noopener">OhanASR-Streaming-v0.1</a>. RT = real time. Speed depends on hardware: OhanASR v1 gets 45× higher throughput than v0.1 on one clip and 25× higher with 16 clips at once; v1 mini was measured on an Intel Xeon Platinum 8570.</p>
+
+            <h3 id="results-domain">By dataset</h3>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead><tr><th>Dataset</th><th>v0.1</th><th>v1</th><th>v1 streaming</th><th>v1 mini</th></tr></thead>
+                    <tbody>
+                        <tr><td>Common Voice 26</td><td>9.62%</td><td class="best">7.06%</td><td>8.91%</td><td>10.31%</td></tr>
+                        <tr><td>FLEURS</td><td>10.78%</td><td class="best">7.69%</td><td>9.51%</td><td>10.84%</td></tr>
+                        <tr><td>News</td><td>15.33%</td><td class="best">12.07%</td><td>13.08%</td><td>13.01%</td></tr>
+                        <tr><td>Poems</td><td>24.35%</td><td class="best">19.64%</td><td>22.15%</td><td>27.23%</td></tr>
+                        <tr><td>Movies</td><td>42.61%</td><td class="best">36.11%</td><td>38.79%</td><td>43.54%</td></tr>
+                        <tr class="hl"><td>Combined</td><td>16.12%</td><td class="best">12.66%</td><td>14.58%</td><td>16.69%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="figcaption">WER per ArmBench-ASR dataset (raw, not normalized); lower is better. OhanASR v1 improves on v0.1 on every dataset, and v1 mini beats v0.1 on news. Normalized and streaming scores per dataset are on the model cards.</p>
+            <p>Explore the leaderboard to compare WER across models and datasets.</p>
+            <p><a href="https://huggingface.co/spaces/Metric-AI/ArmBench-ASR" target="_blank" rel="noopener">Explore the interactive ArmBench-ASR leaderboard →</a></p>
+
+            <h2 id="demo">Try it in your browser</h2>
+            <p>No installation required. Upload an audio recording and try Armenian speech recognition powered by OhanASR v1 mini.</p>
+            <figure class="demo hf-demo">
+                <iframe src="https://metric-ai-ohanasr-v1-mini.hf.space" title="OhanASR v1 mini interactive demo" loading="lazy" allow="microphone; clipboard-write"></iframe>
+                <figcaption>Powered by OhanASR v1 mini · <a href="https://huggingface.co/spaces/Metric-AI/OhanASR-v1-mini" target="_blank" rel="noopener">Open the full demo →</a></figcaption>
+            </figure>
+
+            <h2 id="v01-open">OhanASR v0.1 is now publicly available</h2>
+            <p>We're also opening access to our original OhanASR v0.1 release, which was previously gated. <a href="https://huggingface.co/Metric-AI/OhanASR-v0.1" target="_blank" rel="noopener">OhanASR-v0.1</a> and <a href="https://huggingface.co/Metric-AI/OhanASR-Streaming-v0.1" target="_blank" rel="noopener">OhanASR-Streaming-v0.1</a> are now available to everyone under their existing license, CC BY-NC 4.0.</p>
+
+            <h2 id="availability">Get the models</h2>
+            <p>OhanASR v1, v1 MLX and v1 mini are released under <strong>CC BY-NC 4.0</strong>, free for research, education and other non-commercial use. For commercial licensing or a custom deployment, <a href="/#contact">get in touch</a>. All models and resources are available through the <a href="https://huggingface.co/Metric-AI" target="_blank" rel="noopener">Metric AI Lab Hugging Face organization</a>.</p>
+            <ul class="link-list">
+                <li><a href="https://huggingface.co/Metric-AI/OhanASR-v1" target="_blank" rel="noopener"><span class="ll-icon"><i class="fa-solid fa-cube"></i></span><span class="ll-text"><b>OhanASR v1</b><small>Flagship model for recordings and live streaming</small></span><i class="fa-solid fa-arrow-right"></i></a></li>
+                <li><a href="https://huggingface.co/Metric-AI/OhanASR-v1-MLX" target="_blank" rel="noopener"><span class="ll-icon"><i class="fa-brands fa-apple"></i></span><span class="ll-text"><b>OhanASR v1 MLX</b><small>OhanASR v1 for Apple silicon</small></span><i class="fa-solid fa-arrow-right"></i></a></li>
+                <li><a href="https://huggingface.co/Metric-AI/OhanASR-v1-mini" target="_blank" rel="noopener"><span class="ll-icon"><i class="fa-solid fa-microchip"></i></span><span class="ll-text"><b>OhanASR v1 mini</b><small>43 MB model for ordinary CPUs</small></span><i class="fa-solid fa-arrow-right"></i></a></li>
+                <li><a href="https://huggingface.co/collections/Metric-AI/ohanasr-v01" target="_blank" rel="noopener"><span class="ll-icon"><i class="fa-solid fa-box-archive"></i></span><span class="ll-text"><b>OhanASR v0.1 collection</b><small>OhanASR-v0.1 and OhanASR-Streaming-v0.1, now open</small></span><i class="fa-solid fa-arrow-right"></i></a></li>
+                <li><a href="https://huggingface.co/spaces/Metric-AI/ArmBench-ASR" target="_blank" rel="noopener"><span class="ll-icon"><i class="fa-solid fa-ranking-star"></i></span><span class="ll-text"><b>ArmBench-ASR</b><small>The open leaderboard behind these numbers</small></span><i class="fa-solid fa-arrow-right"></i></a></li>
+            </ul>
+            <p>We hope these releases help make high-quality Armenian speech technology accessible to everyone. OhanASR is one part of our voice stack: pair it with <a href="/blog/ohantts">OhanTTS</a> for speech generation and <a href="/blog/ayb">Ayb</a> for language understanding.</p>
+        </article>
+    </div>
+</main>
+
+<section class="related">
+    <div class="container">
+        <div class="section-head" style="margin-top:0"><h2>More from the lab</h2></div>
+        <div class="post-grid">
+            <a href="/blog/ohanasr" class="post-card">
+                <div class="thumb"><img src="/assets/blog/ohanasr-v0.1.webp" alt="OhanASR v0.1" width="1672" height="941" loading="lazy"></div>
+                <div class="body">
+                    <div class="post-meta"><time datetime="2026-11-20">Nov 20, 2026</time><span class="tag tag-model">Model</span></div>
+                    <h3>Introducing OhanASR v0.1</h3>
+                    <div class="card-foot"><span></span><span class="read-more">Read <i class="fa-solid fa-arrow-right"></i></span></div>
+                </div>
+            </a>
+            <a href="/blog/ohantts" class="post-card">
+                <div class="thumb"><img src="/assets/blog/ohantts-v0.1.webp" alt="OhanTTS v0.1" width="1672" height="941" loading="lazy"></div>
+                <div class="body">
+                    <div class="post-meta"><time datetime="2026-11-20">Nov 20, 2026</time><span class="tag tag-model">Model</span></div>
+                    <h3>Introducing OhanTTS v0.1</h3>
+                    <div class="card-foot"><span></span><span class="read-more">Read <i class="fa-solid fa-arrow-right"></i></span></div>
+                </div>
+            </a>
+            <a href="/blog/open-armenian-speech-and-language-models" class="post-card">
+                <div class="thumb"><img src="/assets/blog/open-armenian-models.webp" alt="OhanASR, OhanTTS and Ayb — open Armenian AI models" width="1672" height="941" loading="lazy"></div>
+                <div class="body">
+                    <div class="post-meta"><time datetime="2026-11-20">Nov 20, 2026</time><span class="tag tag-model">Model</span></div>
+                    <h3>Open speech and language models for Armenian</h3>
+                    <div class="card-foot"><span></span><span class="read-more">Read <i class="fa-solid fa-arrow-right"></i></span></div>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-inner">
+            <div>
+                <a href="/" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;margin-bottom:14px"><img src="/logo.svg" alt="" width="36" height="36" class="logo-icon"><span class="logo-text">Metric AI Lab</span></a>
+                <p style="font-size:14px;color:#6b7280;line-height:1.6">Frontier Applied AI Research Lab</p>
+            </div>
+            <div class="footer-links">
+                <div class="fcol"><div class="fcol-title">Lab</div><a href="/applied-ai">Applied AI</a><a href="/research">Research</a><a href="/portfolio">Portfolio</a><a href="/blog/">Blog</a></div>
+                <div class="fcol"><div class="fcol-title">Contact</div><a href="mailto:info@metricailab.com">info@metricailab.com</a></div>
+                <div class="fcol"><div class="fcol-title">Open Science</div><a href="https://huggingface.co/Metric-AI" target="_blank" rel="noopener">Hugging Face</a><a href="https://am.linkedin.com/company/metric-ai-lab" target="_blank" rel="noopener">LinkedIn</a></div>
+            </div>
+            <div style="font-size:12px;color:#9ca3af;align-self:flex-end;white-space:nowrap">© 2026 Metric AI Lab</div>
+        </div>
+    </div>
+</footer>
+<script src="/assets/blog/blog.js"></script>
+</body>
+</html>
