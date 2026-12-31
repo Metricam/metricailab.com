@@ -29,6 +29,7 @@ Key facts:
 ## Tools
 
 - [Token Counter](https://metricailab.com/tools/token-counter/): Free browser-based token counter. Paste text to see token counts for Claude, GPT, Gemini, Ayb, DeepSeek and Qwen side by side, with tokens highlighted. GPT, Ayb, DeepSeek and Qwen counts are exact; Gemini uses the Gemma 3 tokenizer; Claude is an estimate. No sign-up or API key; text stays in the browser.
+- [OhanASR Demo](https://metricailab.com/tools/ohanasr/): Free browser demo of OhanASR, Metric AI Lab's open Armenian speech recognition. Upload Armenian audio and get a transcript, powered by OhanASR v1 mini (70.7M parameters, 43 MB, runs on CPU). No installation or sign-up.
 
 ## Work
 
