@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OhanASR Demo: Armenian Speech to Text in Your Browser | Metric AI Lab</title>
+<meta name="description" content="Try OhanASR, Metric AI Lab's open Armenian speech recognition model, in your browser. Upload an Armenian audio recording and get a transcript. No installation needed.">
+<meta property="og:title" content="OhanASR Demo: Armenian Speech to Text">
+<meta property="og:description" content="Upload Armenian audio and get a transcript, powered by OhanASR v1 mini.">
+<meta property="og:url" content="https://metricailab.com/tools/ohanasr/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://metricailab.com/assets/blog/ohanasr-v1.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://metricailab.com/assets/blog/ohanasr-v1.webp">
+<link rel="canonical" href="https://metricailab.com/tools/ohanasr/">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"OhanASR Demo","url":"https://metricailab.com/tools/ohanasr/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"hy","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free Armenian speech recognition demo: upload Armenian audio and get a transcript, powered by OhanASR v1 mini.","publisher":{"@type":"Organization","name":"Metric AI Lab","url":"https://metricailab.com"}}
+</script>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1><img src="logo.svg" alt="" width="22" height="22"> OhanASR Demo</h1>
+    <p>Armenian speech to text, right in your browser. Upload a recording and get a transcript.</p>
+  </header>
+
+  <main>
+    <figure class="demo">
+      <iframe src="https://metric-ai-ohanasr-v1-mini.hf.space" title="OhanASR v1 mini interactive demo" allow="microphone; clipboard-write"></iframe>
+    </figure>
+    <div class="under">
+      <span>Powered by <b>OhanASR v1 mini</b>, a 43 MB model that runs on ordinary CPUs.</span>
+      <a href="https://huggingface.co/spaces/Metric-AI/OhanASR-v1-mini" target="_blank" rel="noopener">Open the demo on Hugging Face →</a>
+    </div>
+  </main>
+
+  <footer>
+    <ul class="cards">
+      <li><a href="/blog/ohanasr-v1"><b>Read the release post</b><small>OhanASR v1 is #1 on ArmBench-ASR with 12.66% WER</small></a></li>
+      <li><a href="https://huggingface.co/Metric-AI/OhanASR-v1" target="_blank" rel="noopener"><b>Get the models</b><small>OhanASR v1, v1 MLX and v1 mini on Hugging Face</small></a></li>
+      <li><a href="/#contact"><b>Use it in your product</b><small>Commercial licensing and custom deployments</small></a></li>
+    </ul>
+    <p class="links"><a href="https://metricailab.com">By Metric AI Lab</a></p>
+  </footer>
+
+  <section class="sr" aria-labelledby="about-h">
+    <h2 id="about-h">About the OhanASR demo</h2>
+    <p>This free online demo by Metric AI Lab transcribes Armenian speech to text. Upload an audio file and OhanASR v1 mini returns the transcript. No installation, sign-up or API key is needed.</p>
+    <h3>About OhanASR</h3>
+    <p>OhanASR is Metric AI Lab's family of open Armenian speech recognition (ASR) models. OhanASR v1 ranks first on ArmBench-ASR, the open Armenian speech recognition benchmark, with a 12.66% word error rate, ahead of Gemini 2.5 Pro. OhanASR v1 mini, which powers this demo, has 70.7M parameters and weighs 43 MB, so it runs on ordinary CPUs. The models are released under CC BY-NC 4.0 for non-commercial use; commercial licences are available from Metric AI Lab.</p>
+  </section>
+</div>
+</body>
+</html>
