@@ -3,23 +3,216 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OhanASR Demo: Armenian Speech to Text in Your Browser | Metric AI Lab</title>
-<meta name="description" content="Try OhanASR, Metric AI Lab's open Armenian speech recognition model, in your browser. Upload an Armenian audio recording and get a transcript. No installation needed.">
-<meta property="og:title" content="OhanASR Demo: Armenian Speech to Text">
-<meta property="og:description" content="Upload Armenian audio and get a transcript, powered by OhanASR v1 mini.">
-<meta property="og:url" content="https://metricailab.com/tools/ohanasr/">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://metricailab.com/assets/blog/ohanasr-v1.webp">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://metricailab.com/assets/blog/ohanasr-v1.webp">
+<title>OhanASR: Free Armenian Speech to Text Online | Metric AI Lab</title>
+<meta name="description" content="Free Armenian speech to text in your browser. OhanASR, the open Armenian speech recognition model ranked #1 on ArmBench-ASR, turns your audio into a transcript.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://metricailab.com/tools/ohanasr/">
+<meta property="og:site_name" content="Metric AI Lab">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="OhanASR Demo: Free Armenian Speech to Text Online">
+<meta property="og:description" content="Upload Armenian audio and get a transcript in your browser, powered by OhanASR v1 mini (43 MB, runs on CPU). Free, no sign-up.">
+<meta property="og:url" content="https://metricailab.com/tools/ohanasr/">
+<meta property="og:image" content="https://metricailab.com/assets/blog/ohanasr-v1.webp">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="OhanASR v1: open Armenian speech recognition by Metric AI Lab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OhanASR Demo: Free Armenian Speech to Text Online">
+<meta name="twitter:description" content="Upload Armenian audio and get a transcript in your browser, powered by OhanASR v1 mini (43 MB, runs on CPU). Free, no sign-up.">
+<meta name="twitter:image" content="https://metricailab.com/assets/blog/ohanasr-v1.webp">
+<meta name="twitter:image:alt" content="OhanASR v1: open Armenian speech recognition by Metric AI Lab">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=Noto+Sans+Armenian:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"OhanASR Demo","url":"https://metricailab.com/tools/ohanasr/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"hy","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free Armenian speech recognition demo: upload Armenian audio and get a transcript, powered by OhanASR v1 mini.","publisher":{"@type":"Organization","name":"Metric AI Lab","url":"https://metricailab.com"}}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://metricailab.com/#organization",
+   "name": "Metric AI Lab",
+   "url": "https://metricailab.com",
+   "logo": "https://metricailab.com/favicon.png",
+   "sameAs": [
+    "https://huggingface.co/Metric-AI",
+    "https://am.linkedin.com/company/metric-ai-lab"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://metricailab.com/#website",
+   "name": "Metric AI Lab",
+   "url": "https://metricailab.com/",
+   "publisher": {
+    "@id": "https://metricailab.com/#organization"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://metricailab.com/tools/ohanasr/#webpage",
+   "url": "https://metricailab.com/tools/ohanasr/",
+   "name": "OhanASR: Free Armenian Speech to Text Online | Metric AI Lab",
+   "description": "Free Armenian speech to text in your browser. OhanASR, the open Armenian speech recognition model ranked #1 on ArmBench-ASR, turns your audio into a transcript.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://metricailab.com/#website"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://metricailab.com/assets/blog/ohanasr-v1.webp",
+    "width": 1672,
+    "height": 941
+   },
+   "breadcrumb": {
+    "@id": "https://metricailab.com/tools/ohanasr/#breadcrumb"
+   },
+   "mainEntity": {
+    "@id": "https://metricailab.com/tools/ohanasr/#app"
+   },
+   "publisher": {
+    "@id": "https://metricailab.com/#organization"
+   },
+   "datePublished": "2026-12-31",
+   "dateModified": "2026-12-31"
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://metricailab.com/tools/ohanasr/#app",
+   "name": "OhanASR Demo",
+   "alternateName": [
+    "OhanASR online",
+    "Armenian speech to text",
+    "Armenian speech recognition demo",
+    "Հայերեն խոսքի ճանաչում"
+   ],
+   "url": "https://metricailab.com/tools/ohanasr/",
+   "description": "Free online Armenian speech recognition (speech to text) demo. Upload an Armenian audio recording and get a transcript, powered by OhanASR v1 mini, Metric AI Lab's 43 MB open Armenian ASR model.",
+   "image": "https://metricailab.com/assets/blog/ohanasr-v1.webp",
+   "applicationCategory": "MultimediaApplication",
+   "applicationSubCategory": "Speech recognition",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript and a modern web browser",
+   "isAccessibleForFree": true,
+   "inLanguage": "hy",
+   "featureList": [
+    "Armenian speech to text from uploaded audio",
+    "Handles English and Russian words inside Armenian speech",
+    "Runs in the browser with no installation, sign-up or API key"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@id": "https://metricailab.com/#organization"
+   },
+   "creator": {
+    "@id": "https://metricailab.com/#organization"
+   },
+   "isBasedOn": {
+    "@type": "SoftwareApplication",
+    "name": "OhanASR v1 mini",
+    "url": "https://huggingface.co/Metric-AI/OhanASR-v1-mini",
+    "description": "70.7M-parameter Armenian speech recognition model with 4-bit weights (43 MB), built on Telegram's TinyASR and adapted for Armenian.",
+    "applicationCategory": "AI model",
+    "operatingSystem": "Linux, macOS, Windows",
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "author": {
+     "@id": "https://metricailab.com/#organization"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://metricailab.com/tools/ohanasr/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Metric AI Lab",
+     "item": "https://metricailab.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "OhanASR Demo",
+     "item": "https://metricailab.com/tools/ohanasr/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://metricailab.com/tools/ohanasr/#faq",
+   "url": "https://metricailab.com/tools/ohanasr/",
+   "isPartOf": {
+    "@id": "https://metricailab.com/tools/ohanasr/#webpage"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is the OhanASR demo free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The demo is free to use in your browser, with no sign-up, installation or API key."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which model powers this demo?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "OhanASR v1 mini: 70.7M parameters with 4-bit weights in a single 43 MB file, needing about 100 MB of memory. It is built on Telegram’s TinyASR and further adapted for Armenian."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How accurate is OhanASR?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "OhanASR v1 ranks #1 on ArmBench-ASR with a 12.66% word error rate (WER), ahead of every open and closed system on the leaderboard, including Gemini 2.5 Pro at 13.80%. OhanASR v1 mini scores 16.69% WER and places eighth, ahead of Gemini 2.5 Flash and ElevenLabs Scribe v2. ArmBench-ASR covers 10,113 clips and 20.7 hours of Armenian audio."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it handle English or Russian words mixed into Armenian?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. OhanASR v1 handles English and Russian words inside Armenian speech, and OhanASR v1 mini’s vocabulary was extended from 2,080 to 4,128 tokens with English and Russian tokens for code-switching."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does OhanASR support live streaming transcription?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "OhanASR v1 handles both recorded audio and live streaming, with a lookahead of 160, 320 or 640 ms, and scores 14.58% WER when streaming with 640 ms of lookahead. This demo transcribes uploaded recordings."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I run OhanASR on my own hardware?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. OhanASR v1 ships with 4-bit weights in a single 457 MB package, OhanASR v1 MLX runs on Apple silicon Macs (M1 or newer), and OhanASR v1 mini runs on an ordinary CPU in the open-source TinyASR library, at 25× real time on 4 cores of an Intel Xeon Platinum 8570. All models are on Hugging Face."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use OhanASR commercially?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The OhanASR models are released under CC BY-NC 4.0, free for research, education and other non-commercial use. For commercial licensing or a custom deployment, contact Metric AI Lab."
+     }
+    }
+   ]
+  }
+ ]
+}
 </script>
 </head>
 <body>
@@ -31,12 +224,75 @@
 
   <main>
     <figure class="demo">
-      <iframe src="https://metric-ai-ohanasr-v1-mini.hf.space" title="OhanASR v1 mini interactive demo" allow="microphone; clipboard-write"></iframe>
+      <iframe src="https://metric-ai-ohanasr-v1-mini.hf.space" title="OhanASR v1 mini: interactive Armenian speech recognition demo" allow="microphone; clipboard-write"></iframe>
+      <noscript><p class="noscript">The interactive demo needs JavaScript. <a href="https://huggingface.co/spaces/Metric-AI/OhanASR-v1-mini">Open OhanASR Demo on Hugging Face</a>.</p></noscript>
     </figure>
     <div class="under">
       <span>Powered by <b>OhanASR v1 mini</b>, a 43 MB model that runs on ordinary CPUs.</span>
       <a href="https://huggingface.co/spaces/Metric-AI/OhanASR-v1-mini" target="_blank" rel="noopener">Open the demo on Hugging Face →</a>
     </div>
+
+    <article class="about" aria-labelledby="about-h">
+      <h2 id="about-h">Free Armenian speech recognition online</h2>
+      <p>This free demo by Metric AI Lab turns Armenian speech into text. It runs <b>OhanASR v1 mini</b>, the lightweight member of OhanASR, our family of open Armenian automatic speech recognition (ASR) models. Upload a recording and you get an Armenian transcript, with no installation, sign-up or API key.</p>
+      <p>The flagship model, <a href="/blog/ohanasr-v1">OhanASR v1</a>, is #1 on the <a href="https://huggingface.co/spaces/Metric-AI/ArmBench-ASR" target="_blank" rel="noopener">ArmBench-ASR leaderboard</a> with a 12.66% word error rate, ahead of Gemini 2.5 Pro (13.80%).</p>
+      <p class="hy" lang="hy">Հայերեն խոսքը վերածեք տեքստի անմիջապես ձեր բրաուզերում՝ OhanASR մոդելի միջոցով։ Անվճար է և գրանցում չի պահանջում։</p>
+
+      <dl class="facts">
+        <div><dt>on ArmBench-ASR</dt><dd>#1</dd></div>
+        <div><dt>WER, OhanASR v1</dt><dd>12.66%</dd></div>
+        <div><dt>OhanASR v1 mini</dt><dd>43 MB</dd></div>
+        <div><dt>real time on 4 CPU cores, v1 mini</dt><dd>25×</dd></div>
+      </dl>
+
+      <h3>How to use the demo</h3>
+      <ol class="steps">
+        <li>Upload an audio recording of Armenian speech in the demo above.</li>
+        <li>Start the transcription.</li>
+        <li>Read or copy the Armenian transcript.</li>
+      </ol>
+
+      <h3 id="faq">Frequently asked questions</h3>
+      <div class="faq">
+      <details>
+        <summary>Is the OhanASR demo free?</summary>
+        <p>Yes. The demo is free to use in your browser, with no sign-up, installation or API key.</p>
+      </details>
+      <details>
+        <summary>Which model powers this demo?</summary>
+        <p>OhanASR v1 mini: 70.7M parameters with 4-bit weights in a single 43 MB file, needing about 100 MB of memory. It is built on Telegram’s TinyASR and further adapted for Armenian.</p>
+      </details>
+      <details>
+        <summary>How accurate is OhanASR?</summary>
+        <p>OhanASR v1 ranks #1 on ArmBench-ASR with a 12.66% word error rate (WER), ahead of every open and closed system on the leaderboard, including Gemini 2.5 Pro at 13.80%. OhanASR v1 mini scores 16.69% WER and places eighth, ahead of Gemini 2.5 Flash and ElevenLabs Scribe v2. ArmBench-ASR covers 10,113 clips and 20.7 hours of Armenian audio.</p>
+      </details>
+      <details>
+        <summary>Does it handle English or Russian words mixed into Armenian?</summary>
+        <p>Yes. OhanASR v1 handles English and Russian words inside Armenian speech, and OhanASR v1 mini’s vocabulary was extended from 2,080 to 4,128 tokens with English and Russian tokens for code-switching.</p>
+      </details>
+      <details>
+        <summary>Does OhanASR support live streaming transcription?</summary>
+        <p>OhanASR v1 handles both recorded audio and live streaming, with a lookahead of 160, 320 or 640 ms, and scores 14.58% WER when streaming with 640 ms of lookahead. This demo transcribes uploaded recordings.</p>
+      </details>
+      <details>
+        <summary>Can I run OhanASR on my own hardware?</summary>
+        <p>Yes. OhanASR v1 ships with 4-bit weights in a single 457 MB package, OhanASR v1 MLX runs on Apple silicon Macs (M1 or newer), and OhanASR v1 mini runs on an ordinary CPU in the open-source TinyASR library, at 25× real time on 4 cores of an Intel Xeon Platinum 8570. All models are on Hugging Face.</p>
+      </details>
+      <details>
+        <summary>Can I use OhanASR commercially?</summary>
+        <p>The OhanASR models are released under CC BY-NC 4.0, free for research, education and other non-commercial use. For commercial licensing or a custom deployment, contact Metric AI Lab.</p>
+      </details>
+      </div>
+
+      <h3>Learn more</h3>
+      <ul class="res">
+        <li><a href="/blog/ohanasr-v1">OhanASR v1 release post</a></li>
+        <li><a href="https://huggingface.co/Metric-AI/OhanASR-v1" target="_blank" rel="noopener">OhanASR v1 on Hugging Face</a></li>
+        <li><a href="https://huggingface.co/Metric-AI/OhanASR-v1-mini" target="_blank" rel="noopener">OhanASR v1 mini on Hugging Face</a></li>
+        <li><a href="https://huggingface.co/spaces/Metric-AI/ArmBench-ASR" target="_blank" rel="noopener">ArmBench-ASR leaderboard</a></li>
+        <li><a href="/tools/ohantts/">OhanTTS demo: Armenian text to speech</a></li>
+      </ul>
+    </article>
   </main>
 
   <footer>
@@ -47,13 +303,6 @@
     </ul>
     <p class="links"><a href="https://metricailab.com">By Metric AI Lab</a></p>
   </footer>
-
-  <section class="sr" aria-labelledby="about-h">
-    <h2 id="about-h">About the OhanASR demo</h2>
-    <p>This free online demo by Metric AI Lab transcribes Armenian speech to text. Upload an audio file and OhanASR v1 mini returns the transcript. No installation, sign-up or API key is needed.</p>
-    <h3>About OhanASR</h3>
-    <p>OhanASR is Metric AI Lab's family of open Armenian speech recognition (ASR) models. OhanASR v1 ranks first on ArmBench-ASR, the open Armenian speech recognition benchmark, with a 12.66% word error rate, ahead of Gemini 2.5 Pro. OhanASR v1 mini, which powers this demo, has 70.7M parameters and weighs 43 MB, so it runs on ordinary CPUs. The models are released under CC BY-NC 4.0 for non-commercial use; commercial licences are available from Metric AI Lab.</p>
-  </section>
 </div>
 </body>
 </html>
